@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -60,6 +60,7 @@
     object-fit: cover;
     border-radius: 10px;
     flex-shrink: 0;
+    cursor: zoom-in;
   }
 
   .item h2 {
@@ -94,6 +95,7 @@
     object-fit: cover;
     border-radius: 10px;
     border: none;
+    cursor: zoom-in;
   }
 
   .mini-lista span {
@@ -101,6 +103,47 @@
     color: #333;
     display: block;
     margin-top: 3px;
+  }
+
+  /* --- VER EN GRANDE AL HACER CLIC --- */
+  .zoom {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    flex-direction: column;
+  }
+
+  .zoom:target {
+    display: flex;
+  }
+
+  .zoom img {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 15px;
+    border: 3px solid white;
+    object-fit: contain;
+  }
+
+  .zoom p {
+    color: white;
+    font-size: 18px;
+    margin-top: 10px;
+    text-align: center;
+    padding: 0 15px;
+  }
+
+  .cerrar {
+    position: absolute;
+    top: 15px; right: 20px;
+    color: white;
+    font-size: 35px;
+    text-decoration: none;
   }
 </style>
 </head>
@@ -113,7 +156,7 @@
     <ul class="lista">
 
       <li class="item">
-        <img src="etb.webp" alt="poke tcg">
+        <a href="#grande-etb"><img src="etb.webp" alt="poke tcg"></a>
         <div>
           <h2>Cartas Pokemon.</h2>
           <p>Elite Trainer Box (ETB) Dominio Delta (Delta Reign).</p>
@@ -121,7 +164,7 @@
       </li>
 
       <li class="item">
-        <img src="perfume.webp" alt="perfume">
+        <a href="#grande-perfume"><img src="perfume.webp" alt="perfume"></a>
         <div>
           <h2>Perfume.</h2>
           <p>Armaf Oddysey Aqua.</p>
@@ -130,7 +173,7 @@
 
       <li class="item" style="display:block;">
         <div style="display:flex; gap:15px;">
-          <img src="ps5.jpg" alt="Videojuegos">
+          <a href="#grande-ps5"><img src="ps5.jpg" alt="Videojuegos"></a>
           <div>
             <h2>🎮 Videojuegos</h2>
             <p>Cualquiera de estos me agrada:</p>
@@ -138,26 +181,26 @@
         </div>
         <ul class="mini-lista">
           <li>
-            <img src="silksong.jpg" alt="Juego 1">
+            <a href="#grande-silksong"><img src="silksong.jpg" alt="Juego 1"></a>
             <span>Hollow knight: Silksong.</span>
           </li>
           <li>
-            <img src="cyber.jpg" alt="Juego 2">
+            <a href="#grande-cyber"><img src="cyber.jpg" alt="Juego 2"></a>
             <span>Cyberpunk 2077.</span>
           </li>
           <li>
-            <img src="tlou2.jpg" alt="Juego 3">
+            <a href="#grande-tlou2"><img src="tlou2.jpg" alt="Juego 3"></a>
             <span>The Last of Us Part II.</span>
           </li>
           <li>
-            <img src="tarjeta.webp" alt="Tarjeta">
+            <a href="#grande-tarjeta"><img src="tarjeta.webp" alt="Tarjeta"></a>
             <span>Tarjeta de regalo PS5.</span>
           </li>
         </ul>
       </li>
 
       <li class="item">
-        <img src="doritos.jpg" alt="Doritos">
+        <a href="#grande-doritos"><img src="doritos.jpg" alt="Doritos"></a>
         <div>
           <h2>Alimento</h2>
           <p>Lo que sea mientras me guste.</p>
@@ -166,6 +209,55 @@
 
     </ul>
 
+  </div>
+
+  <!-- VENTANAS EN GRANDE -->
+  <div class="zoom" id="grande-etb">
+    <a href="#" class="cerrar">×</a>
+    <img src="etb.webp" alt="poke tcg">
+    <p>Cartas Pokemon - Elite Trainer Box (ETB) Dominio Delta</p>
+  </div>
+
+  <div class="zoom" id="grande-perfume">
+    <a href="#" class="cerrar">×</a>
+    <img src="perfume.webp" alt="perfume">
+    <p>Perfume - Armaf Oddysey Aqua</p>
+  </div>
+
+  <div class="zoom" id="grande-ps5">
+    <a href="#" class="cerrar">×</a>
+    <img src="ps5.jpg" alt="Videojuegos">
+    <p>🎮 Videojuegos</p>
+  </div>
+
+  <div class="zoom" id="grande-silksong">
+    <a href="#" class="cerrar">×</a>
+    <img src="silksong.jpg" alt="Silksong">
+    <p>Hollow knight: Silksong</p>
+  </div>
+
+  <div class="zoom" id="grande-cyber">
+    <a href="#" class="cerrar">×</a>
+    <img src="cyber.jpg" alt="Cyberpunk">
+    <p>Cyberpunk 2077</p>
+  </div>
+
+  <div class="zoom" id="grande-tlou2">
+    <a href="#" class="cerrar">×</a>
+    <img src="tlou2.jpg" alt="TLOU2">
+    <p>The Last of Us Part II</p>
+  </div>
+
+  <div class="zoom" id="grande-tarjeta">
+    <a href="#" class="cerrar">×</a>
+    <img src="tarjeta.webp" alt="Tarjeta">
+    <p>Tarjeta de regalo PS5</p>
+  </div>
+
+  <div class="zoom" id="grande-doritos">
+    <a href="#" class="cerrar">×</a>
+    <img src="doritos.jpg" alt="Doritos">
+    <p>Alimento - Lo que sea mientras me guste</p>
   </div>
 
 </body>
